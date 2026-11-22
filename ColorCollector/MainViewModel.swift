@@ -23,10 +23,22 @@ class MainViewModel {
 		Color.yellow
 	]
 	private(set) var colors = [Color]()
+	private(set) var ranColorArray = [Color]()
 	private(set) var suggestedColor = Color.blue
 	private(set) var usedColors = [Color]()
 	private(set) var currentSeconds = initialSeconds
 	private(set) var isGameRunning = false
+	
+	init() {
+		initRanColorArray()
+	}
+	
+	func initRanColorArray() {
+		ranColorArray.removeAll()
+		for _ in 0..<9 {
+			ranColorArray.append(feasibleColors.randomElement() ?? Color.blue)
+		}
+	}
 	
 	func updateColors(with color: Color, at index: Int) {
 		// Guard against invalid indices to prevent out-of-bounds access
@@ -108,13 +120,14 @@ class MainViewModel {
 		usedColors.removeAll()
 		
 		colors.removeAll()
-		for i in 0..<16 {
+		for _ in 0..<16 {
 			colors.append(Color.gray)
 		}
 		
 		randomSuggestedColor()
 		isGameRunning = false
 		currentSeconds = MainViewModel.initialSeconds
+		initRanColorArray()
 	}
 }
 
