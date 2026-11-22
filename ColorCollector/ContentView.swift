@@ -9,14 +9,13 @@ struct ContentView: View {
 	
 	let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 	
-	let columns = [GridItem(.flexible(minimum: 60, maximum: 120)),
-				   GridItem(.flexible(minimum: 60, maximum: 120)),
-				   GridItem(.flexible(minimum: 60, maximum: 120)),
-				   GridItem(.flexible(minimum: 60, maximum: 120))]
+	let columns = [GridItem(.adaptive(minimum: 100)),
+				   GridItem(.adaptive(minimum: 100)),
+				   GridItem(.adaptive(minimum: 100))]
 	var body: some View {
 		NavigationStack {
 			Group {
-				if mainVM.isGameRunning == false && mainVM.currentSeconds == 125 {
+				if mainVM.isGameRunning == false && mainVM.currentSeconds == MainViewModel.initialSeconds {
 					ContentUnavailableView("Start a new game", systemImage: "gamecontroller")
 				} else {
 					VStack() {
@@ -24,10 +23,10 @@ struct ContentView: View {
 							.font(.system(size: 64))
 							.fontWeight(.bold)
 						LazyVGrid(columns: columns, spacing: 8) {
-							ForEach(0..<16, id: \.self) { i in
+							ForEach(0..<9, id: \.self) { i in
 								RoundedRectangle(cornerRadius: 16)
 									.fill(mainVM.colors[i])
-									.frame(width: 80, height: 80)
+									.frame(width: 100, height: 100)
 									.dropDestination(for: Color.self) { colors, _ in
 										if let color = colors.first {
 											mainVM.updateColors(with: color, at: i)
@@ -41,11 +40,11 @@ struct ContentView: View {
 							Spacer()
 							RoundedRectangle(cornerRadius: 16)
 								.fill(mainVM.suggestedColor)
-								.frame(width: 80, height: 80)
+								.frame(width: 100, height: 100)
 								.draggable(mainVM.suggestedColor) {
 									RoundedRectangle(cornerRadius: 16)
 										.fill(mainVM.suggestedColor)
-										.frame(width: 80, height: 80)
+										.frame(width: 100, height: 100)
 										.opacity(0.6)
 								}
 								.onTapGesture {

@@ -3,7 +3,7 @@ import SwiftUI
 
 @Observable
 class MainViewModel {
-	public static let initialSeconds = 125
+	public static let initialSeconds = 250
 	
 	private var firstRow = Color.gray
 	private var secRow = Color.gray
