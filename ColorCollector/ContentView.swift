@@ -25,7 +25,10 @@ struct ContentView: View {
 						LazyVGrid(columns: columns, spacing: 8) {
 							ForEach(0..<9, id: \.self) { i in
 								RoundedRectangle(cornerRadius: 16)
-									.fill(mainVM.ranColorArray[i])
+									.fill(
+										mainVM.currentSeconds > 235 ? mainVM
+											.ranColorArray[i] : mainVM.usedColors[i]
+									)
 									.frame(width: 100, height: 100)
 									.dropDestination(for: Color.self) { colors, _ in
 										if let color = colors.first {
