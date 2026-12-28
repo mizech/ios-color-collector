@@ -15,7 +15,7 @@ struct ContentView: View {
 	var body: some View {
 		NavigationStack {
 			Group {
-				if mainVM.isGameRunning == false && mainVM.currentSeconds == MainViewModel.initialSeconds {
+				if mainVM.isGameRunning == false && mainVM.currentSeconds == MainViewModel.gameLength {
 					ContentUnavailableView("Start a new game", systemImage: "gamecontroller")
 				} else {
 					VStack() {
@@ -26,8 +26,9 @@ struct ContentView: View {
 							ForEach(0..<9, id: \.self) { i in
 								RoundedRectangle(cornerRadius: 16)
 									.fill(
-										mainVM.currentSeconds > 235 ? mainVM
-											.ranColorArray[i] : mainVM.usedColors[i]
+										mainVM.isPrepTime
+											? mainVM.targetColorsArray[i].repr
+											: mainVM.actualColorsArray[i].repr
 									)
 									.frame(width: 100, height: 100)
 									.dropDestination(for: Color.self) { colors, _ in
@@ -52,7 +53,7 @@ struct ContentView: View {
 								}
 								.onTapGesture {
 									mainVM.randomSuggestedColor()
-								}
+								}.disabled(mainVM.isPrepTime == true)
 							Spacer()
 						}
 						.padding(.top, 10)
@@ -97,7 +98,7 @@ struct ContentView: View {
 			}
 			.onReceive(timer) { _ in
 				if mainVM.isGameRunning == true {
-					mainVM.decrementCurrentSeconds()
+					mainVM.decrementCurrSecs()
 					
 					if mainVM.currentSeconds == 0 {
 						messageText = "You have run out of time and lost."

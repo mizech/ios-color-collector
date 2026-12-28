@@ -3,63 +3,104 @@ import SwiftUI
 
 @Observable
 class MainViewModel {
-	public static let initialSeconds = 250
+	public static let gameLength = 450
+	public static let prepLength = 30
+	let countColors = 9
 	
-	private let feasibleColors = [
-		Color.blue,
-		Color.brown,
-		Color.cyan,
-		Color.green,
-		Color.indigo,
-		Color.mint,
-		Color.orange,
-		Color.pink,
-		Color.red,
-		Color.teal,
-		Color.yellow
+	private let feasibleColors: [String: ColorObject] = [
+		Color.blue.description: ColorObject(
+			repr: Color.blue,
+			feasibleColor: RectColor.blue
+		),
+		Color.brown.description: ColorObject(
+			repr: Color.brown,
+			feasibleColor: RectColor.brown
+		),
+		Color.green.description: ColorObject(
+			repr: Color.green,
+			feasibleColor: RectColor.green),
+		Color.indigo.description: ColorObject(
+			repr: Color.indigo,
+			feasibleColor: RectColor.indigo
+		),
+		Color.orange.description: ColorObject(
+			repr: Color.orange,
+			feasibleColor: RectColor.orange),
+		Color.yellow.description: ColorObject(
+			repr: Color.yellow,
+			feasibleColor: RectColor.yellow)
 	]
-	private(set) var colors = [Color]()
-	private(set) var ranColorArray = [Color]()
+	private(set) var targetColorsArray = [ColorObject]()
+	private(set) var actualColorsArray = [ColorObject]()
 	private(set) var suggestedColor = Color.blue
-	private(set) var usedColors = [Color]()
-	private(set) var currentSeconds = initialSeconds
+	private(set) var currentSeconds = gameLength
 	private(set) var isGameRunning = false
 	
-	init() {
-		initRanColorArray()
+	var isPrepTime: Bool {
+		currentSeconds > (MainViewModel.gameLength - MainViewModel.prepLength)
 	}
-	
+
 	func initRanColorArray() {
-		ranColorArray.removeAll()
-		for _ in 0..<9 {
-			ranColorArray.append(feasibleColors.randomElement() ?? Color.blue)
-			usedColors.append(Color.gray)
+		targetColorsArray.removeAll()
+		actualColorsArray.removeAll()
+		
+		for _ in 0..<countColors {
+			if let currColor = feasibleColors.randomElement() {
+				targetColorsArray
+					.append(currColor.value)
+				actualColorsArray
+					.append(
+						ColorObject(
+							repr: Color.gray,
+							feasibleColor: RectColor.gray
+						)
+					)
+			}
 		}
 	}
 	
 	func updateColors(with color: Color, at index: Int) {
-		// Prevent out-of-bounds access
-		guard colors.indices.contains(index) else {
-			print("Index out of range: \(index)")
-			return
+		let colorDesc = color.description.lowercased()
+		
+		let key = if colorDesc.contains(RectColor.blue.rawValue) {
+			RectColor.blue.rawValue
+		} else if colorDesc.contains(RectColor.brown.rawValue) {
+			RectColor.brown.rawValue
+		} else if colorDesc.contains(RectColor.green.rawValue) {
+			RectColor.green.rawValue
+		} else if colorDesc.contains(RectColor.indigo.rawValue) {
+			RectColor.indigo.rawValue
+		} else if colorDesc.contains(RectColor.orange.rawValue) {
+			RectColor.orange.rawValue
+		} else {
+			RectColor.yellow.rawValue
 		}
 		
-		usedColors[index] = color
+		if let feasibleColor = feasibleColors[key]?.feasibleColor {
+			actualColorsArray[index] = ColorObject(
+				repr: color,
+				feasibleColor: feasibleColor
+			)
+		}
 	}
 	
-	func decrementCurrentSeconds() {
+	func decrementCurrSecs() {
 		currentSeconds -= 1
 	}
 	
 	func isGameOver() -> Bool {
-		return colors.allSatisfy { color in
-			color != Color.gray
+		for i in 0..<actualColorsArray.count {
+			if actualColorsArray[i].feasibleColor != targetColorsArray[i].feasibleColor {
+				return false
+			}
 		}
+		
+		return true
 	}
 	
 	func randomSuggestedColor() {
 		if let color = feasibleColors.randomElement() {
-			suggestedColor = color
+			suggestedColor = color.value.repr
 		}
 	}
 	
@@ -73,16 +114,21 @@ class MainViewModel {
 	}
 	
 	func setInitialState() {
-		usedColors.removeAll()
+		actualColorsArray.removeAll()
 		
-		colors.removeAll()
-		for _ in 0..<16 {
-			colors.append(Color.gray)
+		for _ in 0..<countColors {
+			actualColorsArray
+				.append(
+					ColorObject(
+						repr: Color.gray,
+						feasibleColor: RectColor.gray
+					)
+				)
 		}
 		
 		randomSuggestedColor()
 		isGameRunning = false
-		currentSeconds = MainViewModel.initialSeconds
+		currentSeconds = MainViewModel.gameLength
 		initRanColorArray()
 	}
 }

@@ -1,8 +1,7 @@
-//
-//  ColorObject.swift
-//  ColorCollector
-//
-//  Created by Michael on 24.12.26.
-//
-
 import Foundation
+import SwiftUI
+
+struct ColorObject {
+	let repr: Color
+	let feasibleColor: RectColor
+}
