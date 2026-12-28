@@ -24,13 +24,17 @@ struct ContentView: View {
 							.fontWeight(.bold)
 						LazyVGrid(columns: columns, spacing: 8) {
 							ForEach(0..<9, id: \.self) { i in
-								RoundedRectangle(cornerRadius: 16)
-									.fill(
-										mainVM.isPrepTime
-											? mainVM.targetColorsArray[i].repr
-											: mainVM.actualColorsArray[i].repr
+								let currItem = mainVM.isPrepTime
+									? mainVM.targetColorsArray[i]
+									: mainVM.actualColorsArray[i]
+								Rectangle()
+									.fill(currItem.repr)
+									.border(
+										Color.pink,
+										width: currItem.borderWidth
 									)
 									.frame(width: 100, height: 100)
+									.clipShape(RoundedRectangle(cornerRadius: 8))
 									.dropDestination(for: Color.self) { colors, _ in
 										if let color = colors.first {
 											mainVM.updateColors(with: color, at: i)
@@ -42,9 +46,10 @@ struct ContentView: View {
 						}
 						HStack {
 							Spacer()
-							RoundedRectangle(cornerRadius: 16)
+							Rectangle()
 								.fill(mainVM.suggestedColor)
 								.frame(width: 100, height: 100)
+								.clipShape(RoundedRectangle(cornerRadius: 8))
 								.draggable(mainVM.suggestedColor) {
 									RoundedRectangle(cornerRadius: 16)
 										.fill(mainVM.suggestedColor)

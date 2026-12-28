@@ -4,7 +4,7 @@ import SwiftUI
 @Observable
 class MainViewModel {
 	public static let gameLength = 450
-	public static let prepLength = 30
+	public static let prepLength = 20
 	let countColors = 9
 	
 	private let feasibleColors: [String: ColorObject] = [
@@ -89,13 +89,21 @@ class MainViewModel {
 	}
 	
 	func isGameOver() -> Bool {
-		for i in 0..<actualColorsArray.count {
+		var isGameWon = true
+		
+		for i in 0..<countColors {
 			if actualColorsArray[i].feasibleColor != targetColorsArray[i].feasibleColor {
-				return false
+				if actualColorsArray[i].feasibleColor != RectColor.gray {
+					actualColorsArray[i].borderWidth = 6
+				}
+				
+				isGameWon = false
+			} else {
+				actualColorsArray[i].borderWidth = 0
 			}
 		}
 		
-		return true
+		return isGameWon
 	}
 	
 	func randomSuggestedColor() {
