@@ -22,6 +22,9 @@ struct ContentView: View {
 						Text("\(mainVM.currentSeconds)")
 							.font(.system(size: 64))
 							.fontWeight(.bold)
+							.foregroundStyle(
+								mainVM.currentSeconds <= 15 ? Color.pink
+								: Color.black)
 						LazyVGrid(columns: columns, spacing: 8) {
 							ForEach(0..<9, id: \.self) { i in
 								let currItem = mainVM.isPrepTime

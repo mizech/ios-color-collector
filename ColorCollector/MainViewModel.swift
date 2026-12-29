@@ -3,8 +3,8 @@ import SwiftUI
 
 @Observable
 class MainViewModel {
-	public static let gameLength = 450
-	public static let prepLength = 20
+	public static let gameLength = 90
+	public static let prepLength = 15
 	let countColors = 9
 	
 	private let feasibleColors: [String: ColorObject] = [
