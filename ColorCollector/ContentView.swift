@@ -74,7 +74,7 @@ struct ContentView: View {
 						if mainVM.isGameRunning == false {
 							mainVM.startNewGame()
 						} else {
-							mainVM.toggleIsGameRunning()
+							mainVM.toggleIsGameRunning(newVal: false)
 							isConfirmShown = true
 						}
 					} label: {
@@ -82,7 +82,7 @@ struct ContentView: View {
 					}.confirmationDialog("Restart Game", isPresented: $isConfirmShown) {
 						Button {
 							isConfirmShown = false
-							mainVM.toggleIsGameRunning()
+							mainVM.toggleIsGameRunning(newVal: true)
 						} label: {
 							Text("Cancel")
 						}
@@ -110,7 +110,7 @@ struct ContentView: View {
 					
 					if mainVM.currentSeconds == 0 {
 						messageText = "You have run out of time and lost."
-						mainVM.toggleIsGameRunning()
+						mainVM.toggleIsGameRunning(newVal: false)
 						isGameOverShown = true
 					}
 				}

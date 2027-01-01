@@ -3,7 +3,7 @@ import SwiftUI
 
 @Observable
 class MainViewModel {
-	public static let gameLength = 90
+	public static let gameLength = 120
 	public static let prepLength = 15
 	let countColors = 9
 	
@@ -117,8 +117,8 @@ class MainViewModel {
 		isGameRunning = true
 	}
 	
-	func toggleIsGameRunning() {
-		isGameRunning.toggle()
+	func toggleIsGameRunning(newVal: Bool) {
+		isGameRunning = newVal
 	}
 	
 	func setInitialState() {
