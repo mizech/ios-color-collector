@@ -27,7 +27,8 @@ struct ContentView: View {
 								: Color.black)
 						LazyVGrid(columns: columns, spacing: 8) {
 							ForEach(0..<9, id: \.self) { i in
-								let currItem = mainVM.isPrepTime
+								let currItem = mainVM.isPrepTime || (
+									mainVM.isGameRunning == false && mainVM.currentSeconds == 0)
 									? mainVM.targetColorsArray[i]
 									: mainVM.actualColorsArray[i]
 								Rectangle()
