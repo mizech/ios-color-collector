@@ -35,9 +35,14 @@ class MainViewModel {
 	private(set) var suggestedColor = Color.blue
 	private(set) var currentSeconds = gameLength
 	private(set) var isGameRunning = false
+	private(set) var showTarget = false
 	
 	var isPrepTime: Bool {
 		currentSeconds > (MainViewModel.gameLength - MainViewModel.prepLength)
+	}
+	
+	func toggleShowTarget() {
+		showTarget.toggle()
 	}
 
 	func initRanColorArray() {

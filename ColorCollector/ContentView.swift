@@ -27,8 +27,7 @@ struct ContentView: View {
 								: Color.black)
 						LazyVGrid(columns: columns, spacing: 8) {
 							ForEach(0..<9, id: \.self) { i in
-								let currItem = mainVM.isPrepTime || (
-									mainVM.isGameRunning == false && mainVM.currentSeconds == 0)
+								let currItem = mainVM.isPrepTime || mainVM.showTarget
 									? mainVM.targetColorsArray[i]
 									: mainVM.actualColorsArray[i]
 								Rectangle()
@@ -101,6 +100,11 @@ struct ContentView: View {
 			.alert("Game over", isPresented: $isGameOverShown) {
 				Button("OK") {
 					mainVM.setInitialState()
+				}
+				if (mainVM.currentSeconds == 0) {
+					Button("Show target") {
+						mainVM.toggleShowTarget()
+					}
 				}
 			} message: {
 				Text(messageText)
