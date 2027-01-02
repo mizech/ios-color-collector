@@ -3,7 +3,7 @@ import SwiftUI
 
 @Observable
 class MainViewModel {
-	public static let gameLength = 120
+	public static let gameLength = 120 // Seconds
 	public static let prepLength = 15
 	let countColors = 9
 	
